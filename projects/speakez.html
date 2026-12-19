@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpeakEZ · Lucas Papamitsakis</title>
+  <meta name="description" content="I trained models to detect stuttering in short speech clips and led the backend work to serve predictions in a web app.">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="SpeakEZ · Lucas Papamitsakis">
+  <meta property="og:description" content="I trained models to detect stuttering in short speech clips and led the backend work to serve predictions in a web app.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lucaspapamitsakis.github.io/assets/art/speakez.webp">
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/project.css">
+</head>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="../index.html" aria-label="Lucas Papamitsakis, home"><img src="../assets/monogram.svg" alt="" width="47" height="40"></a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+      <button hidden id="theme" aria-label="Dark mode" aria-pressed="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.7 14A9 9 0 0 1 10 3.3 8.9 8.9 0 1 0 20.7 14Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></g>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <main class="wrap detail" id="main">
+    <a class="back" href="../index.html#projects"><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg> All projects</a>
+    <article>
+      <div class="case-top">
+        <div>
+          <div class="meta">Speech processing <span>/</span> 2023–24</div>
+          <h1>SpeakEZ</h1>
+          <p class="lead">At SpeakEZ, I worked on detecting stuttering events in short speech clips and making the predictions available to a web application.</p>
+          <p class="tools">SpeakEZ · Lead Machine Learning Engineer · PyTorch, audio classification</p>
+        </div>
+        <figure>
+          <div class="cover"><img src="../assets/art/speakez.webp" width="1200" height="600" alt=""></div>
+
+        </figure>
+      </div>
+      <div class="story">
+
+        <h2>Turning speech into a vision problem</h2>
+        <p>I used the SEP-28k speech dataset to train classifiers on time–frequency representations of short clips. A spectrogram puts time on one axis and frequency on the other, so a vision model can learn to recognize patterns in sound.</p>
+        <p>I worked with convolutional networks and vision transformers, then led the backend integration that returned model predictions to the application.</p>
+        <h2>What I would measure next</h2>
+        <p>Clips from one speaker can sound very similar. To evaluate generalization, I’d hold out entire speakers or podcasts and report precision and recall for each event type. I’d also separate preprocessing, model time and network latency in the app’s response time.</p>
+        <p>The illustration uses a synthetic waveform. No user recordings or proprietary model weights are included.</p>
+      </div>
+    </article>
+    <a class="next" href="wellbeing.html">
+      <span class="meta">Next project</span>
+      <span>Measuring global well-being <svg class="arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></span>
+    </a>
+  </main>
+  <footer class="wrap">
+    <span>© Lucas Papamitsakis</span>
+    <a href="../credits.html">Credits</a>
+    <a class="top-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
