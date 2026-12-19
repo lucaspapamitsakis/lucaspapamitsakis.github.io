@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does backspin win more points? · Lucas Papamitsakis</title>
+  <meta name="description" content="I randomized 52 table tennis serves against one opponent. A randomization test put a five-point lead in perspective.">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="Does backspin win more points? · Lucas Papamitsakis">
+  <meta property="og:description" content="I randomized 52 table tennis serves against one opponent. A randomization test put a five-point lead in perspective.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lucaspapamitsakis.github.io/assets/art/serve.webp">
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/project.css">
+  <script src="../assets/projects.js" defer></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="../index.html" aria-label="Lucas Papamitsakis, home"><img src="../assets/monogram.svg" alt="" width="47" height="40"></a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+      <button hidden id="theme" aria-label="Dark mode" aria-pressed="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.7 14A9 9 0 0 1 10 3.3 8.9 8.9 0 1 0 20.7 14Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></g>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <main class="wrap detail" id="main">
+    <a class="back" href="../index.html#projects"><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg> All projects</a>
+    <article>
+      <div class="case-top">
+        <div>
+          <div class="meta">Causal inference <span>/</span> 2025</div>
+          <h1>Does backspin win more points?</h1>
+          <p class="lead">I thought my backspin serve was harder to return. To find out, I randomized the spin on 52 service points.</p>
+          <p class="tools">Experimental design · Randomization inference · R</p>
+        </div>
+        <figure>
+          <div class="cover"><img src="../assets/art/serve.webp" width="1200" height="600" alt=""></div>
+
+        </figure>
+      </div>
+      <div class="story">
+
+        <h2>A test at the table</h2>
+        <p>Before playing, I randomly assigned 26 serves to backspin and 26 to topspin. I used a paper list to follow the sequence and reviewed the recording afterward to score each point. I played one opponent throughout.</p>
+        <p>I won <strong>14 of 26</strong> backspin points and <strong>9 of 26</strong> topspin points. That’s a 19.2 percentage point gap. How often would a split at least that uneven occur if spin had no effect on any point?</p>
+        <figure id="trial" class="demo" hidden>
+          <figcaption>Replay the random assignment</figcaption>
+          <p>Keep the 23 wins and 29 losses fixed and randomly reassign the serve labels. The blue bars count gaps at least as large as the one I observed.</p>
+          <div class="histogram" aria-hidden="true"></div>
+          <div class="axis" aria-hidden="true"><span>−23</span><span>Difference in wins</span><span>+23</span></div>
+          <output aria-live="polite"></output>
+          <div class="actions"><button id="shuffle">Run 1,000 shuffles</button><button id="clear">Reset</button></div>
+        </figure>
+        <h2>Five points left plenty of doubt</h2>
+        <p>The exact two-sided randomization probability is about 26.4%. The observed difference was quite plausible under the no-effect hypothesis. With a single opponent, adaptation to repeated serves could also change later outcomes.</p>
+        <p>I’d repeat the experiment with more opponents and randomize within each matchup. That would let me separate a general advantage from one opponent’s trouble returning backspin.</p>
+      </div>
+    </article>
+    <a class="next" href="diffusion.html">
+      <span class="meta">Next project</span>
+      <span>Skull segmentation with diffusion <svg class="arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></span>
+    </a>
+  </main>
+  <footer class="wrap">
+    <span>© Lucas Papamitsakis</span>
+    <a href="../credits.html">Credits</a>
+    <a class="top-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

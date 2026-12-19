@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How faithful are model explanations? · Lucas Papamitsakis</title>
+  <meta name="description" content="I evaluated every subset of ten features to measure how close common explanations come to the best possible ranking.">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="How faithful are model explanations? · Lucas Papamitsakis">
+  <meta property="og:description" content="I evaluated every subset of ten features to measure how close common explanations come to the best possible ranking.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lucaspapamitsakis.github.io/assets/art/explanations.webp">
+  <link rel="icon" href="../assets/monogram.svg" type="image/svg+xml">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/project.css">
+  <script src="../assets/projects.js" defer></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="../index.html" aria-label="Lucas Papamitsakis, home"><img src="../assets/monogram.svg" alt="" width="47" height="40"></a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+      <button hidden id="theme" aria-label="Dark mode" aria-pressed="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.7 14A9 9 0 0 1 10 3.3 8.9 8.9 0 1 0 20.7 14Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></g>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <main class="wrap detail" id="main">
+    <a class="back" href="../index.html#projects"><svg class="arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg> All projects</a>
+    <article>
+      <div class="case-top">
+        <div>
+          <div class="meta">Trustworthy deep learning <span>/</span> 2026</div>
+          <h1>How faithful are model explanations?</h1>
+          <p class="lead">Two methods can agree about which inputs matter and still miss the best explanation. I built a benchmark to measure that gap.</p>
+          <p class="tools">With Arush Srivastava and Anay Seth · Yale University · Python, PyTorch</p>
+        </div>
+        <figure>
+          <div class="cover"><img src="../assets/art/explanations.webp" width="1200" height="600" alt=""></div>
+
+        </figure>
+      </div>
+      <div class="story">
+        <div class="resources"><a class="text-link" href="https://github.com/arushsrivastava-git/CPSC4710-Final-Project/blob/main/report/FINAL_REPORT.md" rel="noopener noreferrer" target="_blank">Read the report<svg class="external" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+          <a class="text-link" href="https://github.com/arushsrivastava-git/CPSC4710-Final-Project/blob/main/docs/EXACT_SUBSETS.md" rel="noopener noreferrer" target="_blank">My benchmark<svg class="external" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+          <a class="text-link" href="https://github.com/arushsrivastava-git/CPSC4710-Final-Project" rel="noopener noreferrer" target="_blank">Source code<svg class="external" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>
+        <h2>What would a perfect ranking look like?</h2>
+        <p>We tested whether a small nonlinear model trained to match a neural network’s outputs and gradients can explain its predictions more faithfully than a LIME-style linear fit. We also compared both approaches with explaining the network directly.</p>
+        <p>On two ten-feature datasets, MAGIC and Covertype, I checked all 1,024 ways of retaining or removing features. I used those scores to find the best single ordering for each removal test. Across three network seeds, the four original methods all fell roughly three logits short of the optimum.</p>
+        <h2>When a metric rewards the wrong answer</h2>
+        <p>Suppose the original model score is 2. A signed measure of how much the score drops can reward a subset that pushes it to 5 over one that preserves 2 exactly. I introduced an absolute error measure so changes in either direction count. I also implemented exact Baseline Shapley values and tested the routines against brute-force solutions.</p>
+
+        <figure class="demo comparison">
+          <figcaption>Which method best predicts a masked score?</figcaption>
+          <p>Mean mask infidelity over three model seeds, with 100 inputs per seed. Lower values mean the explanation better predicted how the score changed when features were hidden.</p>
+          <div hidden class="options" role="group" aria-label="Compare results">
+            <button aria-pressed="true">MAGIC</button>
+            <button aria-pressed="false">Covertype</button>
+          </div>
+          <div class="panel">
+            <h3>MAGIC</h3>
+            <ul class="chart">
+              <li><span>Linear fit</span><span class="bar"><i style="width:97.67%"></i></span><b>35.162</b></li>
+              <li><span>Output-only MLP</span><span class="bar"><i style="width:26.84%"></i></span><b>9.663</b></li>
+              <li><span>Gradient-trained MLP</span><span class="bar"><i style="width:26.67%"></i></span><b>9.601</b></li>
+              <li><span>Direct gradients</span><span class="bar"><i style="width:25.36%"></i></span><b>9.130</b></li>
+              <li class="highlight"><span>Exact Shapley</span><span class="bar"><i style="width:13.68%"></i></span><b>4.925</b></li>
+            </ul>
+            <p>The gradient-trained surrogate improved on the linear fit, but explaining the original model directly was just as competitive.</p>
+          </div>
+          <div class="panel">
+            <h3>Covertype</h3>
+            <ul class="chart">
+              <li><span>Linear fit</span><span class="bar"><i style="width:26.80%"></i></span><b>9.649</b></li>
+              <li><span>Output-only MLP</span><span class="bar"><i style="width:29.97%"></i></span><b>10.788</b></li>
+              <li><span>Gradient-trained MLP</span><span class="bar"><i style="width:27.48%"></i></span><b>9.894</b></li>
+              <li><span>Direct gradients</span><span class="bar"><i style="width:19.26%"></i></span><b>6.935</b></li>
+              <li class="highlight"><span>Exact Shapley</span><span class="bar"><i style="width:11.41%"></i></span><b>4.106</b></li>
+            </ul>
+            <p>The nonlinear surrogate lost its advantage over the linear fit here. Exact Baseline Shapley had the lowest mean infidelity on both datasets.</p>
+          </div>
+        </figure>
+        <p>For the original neural network and the two smaller neural networks we used Integrated Gradients to score each feature. The benchmark replaces hidden values with training means, which can create unrealistic inputs. The results measure how the model responds to masking. They leave the causal role of each feature open.</p>
+      </div>
+    </article>
+    <a class="next" href="workaholic.html">
+      <span class="meta">Next project</span>
+      <span>Workaholic <svg class="arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></span>
+    </a>
+  </main>
+  <footer class="wrap">
+    <span>© Lucas Papamitsakis</span>
+    <a href="../credits.html">Credits</a>
+    <a class="top-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
